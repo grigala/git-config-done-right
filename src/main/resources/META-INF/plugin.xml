@@ -1,0 +1,30 @@
+<!-- Plugin Configuration File. Read more: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html -->
+<idea-plugin>
+    <id>io.github.grigala.git-config-done-right</id>
+    <name>Git Config Done Right</name>
+    <vendor url="https://github.com/grigala">grigala</vendor>
+
+    <!-- <description> and <change-notes> are generated from README.md and CHANGELOG.md by the build. -->
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>Git4Idea</depends>
+
+    <resource-bundle>messages.MessageBundle</resource-bundle>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <errorHandler implementation="com.intellij.diagnostic.JetBrainsMarketplaceErrorReportSubmitter" />
+        <projectConfigurable parentId="vcs" id="GitConfigDoneRight.Profiles" instance="io.github.grigala.GitProfilesConfigurable" key="settings.displayName" />
+        <statusBarWidgetFactory id="GitConfigDoneRight.Profile" implementation="io.github.grigala.GitProfileStatusBarWidgetFactory" />
+        <notificationGroup id="GitConfigDoneRight" displayType="BALLOON" key="notification.apply.failed.title" />
+    </extensions>
+
+    <projectListeners>
+        <listener class="io.github.grigala.GitProfileRepositoryListener" topic="git4idea.repo.GitRepositoryChangeListener" />
+    </projectListeners>
+
+    <actions>
+        <action id="GitConfigDoneRight.Switch" class="io.github.grigala.SwitchGitProfileAction" icon="AllIcons.General.User">
+            <add-to-group group-id="Git.MainMenu" anchor="last" />
+        </action>
+    </actions>
+</idea-plugin>

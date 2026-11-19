@@ -1,0 +1,9 @@
+// Problems reported by `./gradlew verifyPlugin` that are known to be false positives.
+// Format: <plugin id>:<regex matched against the problem's short description>
+//
+// IntelliJ 2026.3 (263) moved com.intellij.dvcs.repo into the module intellij.platform.vcs.dvcs.impl, which the
+// Plugin Verifier fails to resolve. The reference is inside Git4Idea's own git4idea.repo.GitRepository (Git4Idea
+// declares the module dependency itself), so it is resolved at runtime.
+// The short description doesn't say *who* references the package, so PluginBytecodeTest makes sure this plugin's
+// own classes never do; otherwise this entry could hide a real problem.
+io.github.grigala.git-config-done-right:Package 'com\.intellij\.dvcs\.repo' is not found.*

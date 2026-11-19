@@ -1,0 +1,77 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      HAS_SIGNING_KEY: ${{ secrets.CERTIFICATE_CHAIN != '' }}
+      HAS_PUBLISH_TOKEN: ${{ secrets.PUBLISH_TOKEN != '' }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: zulu
+          java-version: 25
+
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-read-only: true
+
+      - name: Determine version
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          echo "ORG_GRADLE_PROJECT_version=$VERSION" >> "$GITHUB_ENV"  # same as -Pversion=$VERSION for every Gradle call
+          if ! grep -q "^## \[$VERSION\]" CHANGELOG.md; then
+            echo "::error file=CHANGELOG.md::No '## [$VERSION]' section. Run './gradlew patchChangelog -Pversion=$VERSION', commit, and re-tag."
+            exit 1
+          fi
+
+      - name: Test, build and verify
+        run: ./gradlew check verifyPluginStructure buildPlugin
+
+      - name: Sign
+        if: env.HAS_SIGNING_KEY == 'true'
+        env:
+          CERTIFICATE_CHAIN: ${{ secrets.CERTIFICATE_CHAIN }}
+          PRIVATE_KEY: ${{ secrets.PRIVATE_KEY }}
+          PRIVATE_KEY_PASSWORD: ${{ secrets.PRIVATE_KEY_PASSWORD }}
+        run: ./gradlew signPlugin verifyPluginSignature
+
+      - name: Publish to JetBrains Marketplace
+        if: env.HAS_PUBLISH_TOKEN == 'true'
+        env:
+          PUBLISH_TOKEN: ${{ secrets.PUBLISH_TOKEN }}
+          CERTIFICATE_CHAIN: ${{ secrets.CERTIFICATE_CHAIN }}
+          PRIVATE_KEY: ${{ secrets.PRIVATE_KEY }}
+          PRIVATE_KEY_PASSWORD: ${{ secrets.PRIVATE_KEY_PASSWORD }}
+        run: ./gradlew publishPlugin
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          NAME="git-config-done-right-$VERSION"
+          SIGNED="build/distributions/$NAME-signed.zip"
+          mkdir -p build/release
+          if [[ -f "$SIGNED" ]]; then cp "$SIGNED" "build/release/$NAME.zip"; else cp "build/distributions/$NAME.zip" build/release/; fi
+
+          ./gradlew getChangelog --project-version="$VERSION" --no-header --no-links --no-empty-sections \
+            --output-file="$PWD/build/release/notes.md" --console=plain -q
+          printf '\n---\n**Offline installation:** download `%s.zip` below, then *Settings | Plugins | ⚙️ | Install Plugin from Disk…* and select the ZIP as is.\n' "$NAME" >> build/release/notes.md
+
+          PRERELEASE=""
+          [[ "$VERSION" == *-* ]] && PRERELEASE="--prerelease"
+          gh release create "$GITHUB_REF_NAME" "build/release/$NAME.zip" \
+            --title "$VERSION" --notes-file build/release/notes.md $PRERELEASE

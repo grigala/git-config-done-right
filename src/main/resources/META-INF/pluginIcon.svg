@@ -1,0 +1,27 @@
+<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="40" height="40">
+            <rect width="40" height="40" fill="#FFFFFF" />
+            <circle cx="30" cy="30" r="9.5" fill="#000000" />
+        </mask>
+    </defs>
+    <g mask="url(#gap)">
+        <path d="M5.5 3.5H20.5L28.5 11.5V36.5H5.5Z" stroke="#6C707E" stroke-width="2.5" stroke-linejoin="round" />
+        <path d="M20.5 3.5V11.5H28.5" stroke="#6C707E" stroke-width="2.5" stroke-linejoin="round" />
+    </g>
+    <rect x="9.5" y="12" width="9" height="3" rx="1.5" fill="#E66D17" />
+    <rect x="9.5" y="18" width="5" height="3" rx="1.5" fill="#6C707E" />
+    <rect x="16.5" y="18" width="8" height="3" rx="1.5" fill="#3574F0" />
+    <rect x="9.5" y="24" width="5" height="3" rx="1.5" fill="#6C707E" />
+    <rect x="16.5" y="24" width="4" height="3" rx="1.5" fill="#5FB865" />
+    <circle cx="30" cy="30" r="7.5" fill="#E66D17" />
+    <g stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" fill="none">
+        <path d="M27.6 26.3V33.7" />
+        <path d="M32.6 27.5C32.6 30.4 30.4 31.2 27.6 31.7" />
+    </g>
+    <g fill="#FFFFFF">
+        <circle cx="27.6" cy="26.3" r="1.7" />
+        <circle cx="27.6" cy="33.7" r="1.7" />
+        <circle cx="32.6" cy="26.9" r="1.7" />
+    </g>
+</svg>
