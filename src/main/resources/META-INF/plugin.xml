@@ -25,6 +25,8 @@
     <actions>
         <action id="GitConfigDoneRight.Switch" class="io.github.grigala.SwitchGitProfileAction" icon="AllIcons.General.User">
             <add-to-group group-id="Git.MainMenu" anchor="last" />
+            <keyboard-shortcut keymap="$default" first-keystroke="control alt shift BACK_QUOTE" />
+            <keyboard-shortcut keymap="Mac OS X" first-keystroke="control alt shift BACK_QUOTE" replace-all="true" />
         </action>
     </actions>
 </idea-plugin>
