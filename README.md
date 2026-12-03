@@ -9,7 +9,7 @@ signing key for GitHub, your private account for side projects, and so on.
 - Define profiles once in **Settings | Tools | Git Config Profiles**, in plain gitconfig syntax:
   `user.name`, `user.email`, `user.signingkey`, `commit.gpgsign`, `gpg.format`, `core.sshCommand`, …
 - Pick the profile for the current project from the **status bar**, the **Git** menu, the settings page, or with
-  <kbd>Ctrl+Alt+Shift+`</kbd> (<kbd>⌃⌥⇧`</kbd> on macOS) – the Git Branches shortcut plus <kbd>Alt</kbd>.
+  <kbd>Ctrl+Alt+Shift+` (⌃⌥⇧` on macOS)</kbd> – the Git Branches shortcut plus <kbd>Alt</kbd>.
 - The profile is added as an `include.path` to every repository's local `.git/config`, so it is used by **command-line git too**, and it overrides your global `~/.gitconfig` without modifying it.
 
 <!-- Plugin description end -->

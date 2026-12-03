@@ -8,7 +8,7 @@
 
 ### Added
 
-- Keyboard shortcut for switching the profile: <kbd>Ctrl+Alt+Shift+`</kbd> (<kbd>⌃⌥⇧`</kbd> on macOS), shown in the status bar tooltip.
+- Keyboard shortcut for switching the profile: <kbd>Ctrl+Alt+Shift+` (⌃⌥⇧` on macOS)</kbd>, shown in the status bar tooltip.
 
 ## [1.0.0] - 2026-12-03
 

@@ -1,0 +1,58 @@
+# Plugin Verifier: checks binary compatibility with the IDE releases matching sinceBuild/untilBuild.
+# Reused by build.yml and release.yml; can also be started manually.
+#
+# Disk usage: the IDE the plugin compiles against, plus each verified IDE take ~5.5 GB (archive + unpacked),
+# ~17 GB in total today. A standard runner has ~14 GB free, so the job first deletes preinstalled toolchains this
+# project never uses, and it never writes those IDEs to the Actions cache (10 GB per repository).
+name: Verify compatibility
+
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Plugin Verifier
+    runs-on: ubuntu-latest
+    steps:
+      - name: Free disk space
+        run: |
+          df -h /
+          # Android SDK, .NET, Haskell, Swift, CodeQL and Docker images: ~30 GB in total. Deleted in parallel.
+          for dir in /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/share/swift /opt/hostedtoolcache/CodeQL; do
+            sudo rm -rf "$dir" &
+          done
+          sudo docker image prune --all --force > /dev/null &
+          wait
+          df -h /
+
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: zulu
+          java-version: 25
+
+      # Read-only: reuse what the build job cached, but don't try to save the downloaded IDEs.
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-read-only: true
+
+      - name: Run Plugin Verifier
+        run: ./gradlew verifyPlugin
+
+      - name: Disk usage
+        if: always()
+        run: |
+          df -h /
+          du -sh ~/.gradle/caches 2>/dev/null || true
+
+      - name: Upload verifier reports
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: plugin-verifier-reports
+          path: build/reports/pluginVerifier

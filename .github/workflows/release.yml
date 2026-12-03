@@ -11,7 +11,12 @@ permissions:
   contents: write
 
 jobs:
+  verify:
+    name: Verify compatibility
+    uses: ./.github/workflows/verify.yml
+
   release:
+    needs: verify
     runs-on: ubuntu-latest
     env:
       HAS_SIGNING_KEY: ${{ secrets.CERTIFICATE_CHAIN != '' }}
