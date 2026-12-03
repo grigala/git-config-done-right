@@ -54,15 +54,3 @@ are currently closed keep working.
 1. In `CHANGELOG.md`, move the entries under `## [Unreleased]` to a new `## [1.2.0]` section, e.g. with
    `./gradlew patchChangelog -Pversion=1.2.0`, and commit.
 2. Tag and push: `git tag v1.2.0 && git push origin v1.2.0`.
-
-### Repository secrets
-
-| Secret                                                     | Needed for                                          |
-|------------------------------------------------------------|-----------------------------------------------------|
-| `PUBLISH_TOKEN`                                            | Publishing to Marketplace ([create a token][token]) |
-| `CERTIFICATE_CHAIN`, `PRIVATE_KEY`, `PRIVATE_KEY_PASSWORD` | Optional author signing ([guide][signing])          |
-
-The very first version must be uploaded to Marketplace manually via the web UI; later versions are published by CI.
-
-[token]: https://plugins.jetbrains.com/author/me/tokens
-[signing]: https://plugins.jetbrains.com/docs/intellij/plugin-signing.html
