@@ -3,6 +3,7 @@ package io.github.grigala
 import com.intellij.icons.AllIcons
 import com.intellij.openapi.actionSystem.ActionUpdateThread
 import com.intellij.openapi.actionSystem.AnActionEvent
+import com.intellij.openapi.keymap.KeymapUtil
 import com.intellij.openapi.options.ShowSettingsUtil
 import com.intellij.openapi.project.DumbAwareAction
 import com.intellij.openapi.project.Project
@@ -53,7 +54,12 @@ object GitProfilePopup {
     }
 }
 
+/** Opens the profile popup; bound to Ctrl+Alt+Shift+` (⌃⌥⇧` on macOS) in plugin.xml. */
 class SwitchGitProfileAction : DumbAwareAction() {
+    companion object {
+        const val ID = "GitConfigDoneRight.Switch"
+    }
+
     override fun actionPerformed(e: AnActionEvent) {
         val project = e.project ?: return
         GitProfilePopup.create(project).showCenteredInCurrentWindow(project)
@@ -94,9 +100,13 @@ private class GitProfileStatusBarWidget(private val project: Project) : StatusBa
 
     override fun getTooltipText(): String {
         val profile = ProjectGitProfileSettings.getInstance(project).profile
-            ?: return MessageBundle.message("widget.tooltip.none")
-        val repos = GitRepositoryManager.getInstance(project).repositories.size
-        return MessageBundle.message("widget.tooltip", profile.name, repos)
+        val text = if (profile == null) {
+            MessageBundle.message("widget.tooltip.none")
+        } else {
+            MessageBundle.message("widget.tooltip", profile.name, GitRepositoryManager.getInstance(project).repositories.size)
+        }
+        val shortcut = KeymapUtil.getFirstKeyboardShortcutText(SwitchGitProfileAction.ID)
+        return if (shortcut.isEmpty()) text else MessageBundle.message("widget.tooltip.shortcut", text, shortcut)
     }
 
     override fun getIcon(): Icon = AllIcons.General.Vcs

@@ -8,7 +8,8 @@ signing key for GitHub, your private account for side projects, and so on.
 
 - Define profiles once in **Settings | Tools | Git Config Profiles**, in plain gitconfig syntax:
   `user.name`, `user.email`, `user.signingkey`, `commit.gpgsign`, `gpg.format`, `core.sshCommand`, …
-- Pick the profile for the current project from the **status bar**, the **Git** menu, or the settings page.
+- Pick the profile for the current project from the **status bar**, the **Git** menu, the settings page, or with
+  <kbd>Ctrl+Alt+Shift+`</kbd> (<kbd>⌃⌥⇧`</kbd> on macOS) – the Git Branches shortcut plus <kbd>Alt</kbd>.
 - The profile is added as an `include.path` to every repository's local `.git/config`, so it is used by **command-line git too**, and it overrides your global `~/.gitconfig` without modifying it.
 
 <!-- Plugin description end -->
@@ -54,15 +55,3 @@ are currently closed keep working.
 1. In `CHANGELOG.md`, move the entries under `## [Unreleased]` to a new `## [1.2.0]` section, e.g. with
    `./gradlew patchChangelog -Pversion=1.2.0`, and commit.
 2. Tag and push: `git tag v1.2.0 && git push origin v1.2.0`.
-
-### Repository secrets
-
-| Secret                                                     | Needed for                                          |
-|------------------------------------------------------------|-----------------------------------------------------|
-| `PUBLISH_TOKEN`                                            | Publishing to Marketplace ([create a token][token]) |
-| `CERTIFICATE_CHAIN`, `PRIVATE_KEY`, `PRIVATE_KEY_PASSWORD` | Optional author signing ([guide][signing])          |
-
-The very first version must be uploaded to Marketplace manually via the web UI; later versions are published by CI.
-
-[token]: https://plugins.jetbrains.com/author/me/tokens
-[signing]: https://plugins.jetbrains.com/docs/intellij/plugin-signing.html
